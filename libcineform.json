@@ -1,0 +1,48 @@
+{
+    "name": "libcineform",
+    "Format": [
+        "CFHD"
+    ],
+    "version": "1.0.0",
+    "description": "CineForm video decoder",
+    "filters": [
+        "cfhddec"
+    ],
+    "help": "This filter decodes GoPro CineForm (CFHD) video - YUV 4:2:2, RGB 4:4:4, RGBA 4:4:4:4, Bayer - found in QuickTime and AVI files, to RGB.",
+    "support": [
+        "video"
+    ],
+    "sources": "https://bevara.ddns.net/sources/libcineform.accessor",
+    "filter_source": {
+        "cfhddec": "dec_cfhd.c"
+    },
+    "extension": {},
+    "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8"
+    ],
+    "runtime": {
+        "cfhddec": {
+            "outputs": [
+                {
+                    "property": "GF_PROP_PID_PIXFMT",
+                    "format": [
+                        "GF_PIXEL_RGB"
+                    ]
+                }
+            ]
+        }
+    },
+    "patents": {
+        "status": "royalty-free",
+        "note": "CineForm / VC-5 (SMPTE ST 2073): GoPro open-sourced the SDK in 2017 under Apache-2.0 (with its patent grant) or MIT",
+        "checked": "2026-12-08"
+    }
+}
