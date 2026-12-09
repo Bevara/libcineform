@@ -97,8 +97,8 @@ extern "C" int cfhd_rgb_decode_native(CfhdRgbDecoder *dec, const unsigned char *
  * to 8 bits here. RG48 is the SDK's own full-precision RGB: for RGB and RGBA
  * files it is the decoded 12-bit planes (shifted left by 4), for YUV 4:2:2 the
  * SDK's conversion with the colour space the sample asks for, BT.709 by default
- * (CineForm's "CG 709": video-range YUV to full-range RGB). Alpha is dropped
- * (AGENTS.md, limit 1). */
+ * (CineForm's "CG 709": video-range YUV to full-range RGB). Alpha is dropped:
+ * an RGBA pid has no adaptation path to writegen in this build. */
 extern "C" int cfhd_rgb_decode(CfhdRgbDecoder *dec, const unsigned char *sample, size_t size,
                                unsigned w, unsigned h, unsigned char *rgb)
 {

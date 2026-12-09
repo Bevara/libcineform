@@ -11,9 +11,11 @@
  *  whole-file decoder: `isobmff` or `avidmx` parses the file and, for a
  *  codec it does not know, emits a pid whose codec id is the 4CC along with
  *  the picture size. The size is therefore known at configure_pid, and the
- *  output geometry is announced there (AGENTS.md, limit 6).
+ *  output geometry is announced there: GPAC resolves the graph at that
+ *  point, before any data flows.
  *
- *  The output is RGB24 (AGENTS.md, limit 1): alpha is dropped. The decoding
+ *  The output is RGB24 (an RGBA pid has no adaptation path to writegen in
+ *  this build): alpha is dropped. The decoding
  *  itself is in cfhd_decode.cpp, which knows nothing of GPAC.
  */
 

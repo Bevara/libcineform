@@ -1,7 +1,8 @@
 /*
  * Symbols the CineForm SDK imports and that no solver, or only the full one,
- * provides (AGENTS.md, "Symboles qui font échouer le chargement du module").
- * Defined here, the module loads under every solver, mm_solver_minimal_1.0.1
+ * provides. A side module whose imports cannot all be resolved fails to load,
+ * or fails on the first call of the missing function. Defined here, the
+ * module loads under every solver, mm_solver_minimal_1.0.1
  * included.
  *
  * None of them is on the path this filter takes - YUV 4:2:2, RGB 4:4:4 and

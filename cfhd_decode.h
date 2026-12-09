@@ -1,8 +1,9 @@
 /*
  * The decoding half of the CineForm filter: GoPro's CineForm SDK behind a
  * small C API with no type from either side, so that dec_cfhd.c only sees
- * GPAC and this file only sees the SDK (AGENTS.md, "Quand les en-têtes de la
- * bibliothèque et ceux de GPAC se disputent"). It also builds natively, which
+ * GPAC and this file only sees the SDK: their headers define clashing names,
+ * which no #define can reconcile in one translation unit. It also builds
+ * natively, which
  * is how test_signals/tools/cfhd_rgb.c checks it against ffmpeg.
  */
 #ifndef CFHD_DECODE_H
